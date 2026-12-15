@@ -1,323 +1,380 @@
-const I18N = {
+const CURRENCIES = {
+    AOA: { rate: 1, fmt: (v) => `${Math.round(v).toLocaleString("pt-PT")} Kz` },
+    USD: { rate: 1 / 920, fmt: (v) => `US$ ${Math.max(10, Math.round(v)).toLocaleString("en-US")}` },
+    EUR: { rate: 1 / 1000, fmt: (v) => `€ ${Math.max(10, Math.round(v)).toLocaleString("pt-PT")}` },
+    BRL: { rate: 1 / 160, fmt: (v) => `R$ ${Math.max(50, Math.round(v)).toLocaleString("pt-BR")}` },
+};
+
+const TRANSLATIONS = {
     pt: {
-        pageTitle: "Academia Horizonte | Formação Profissional & Cursos Práticos",
-        "brand.sub": "Academia · Formação",
-        "nav.courses": "Cursos",
-        "nav.method": "Metodologia",
+        pageTitle: "Academia Horizonte — Formação Prática · Luanda",
+        "brand.sub": "Academia Digital · Luanda",
+        "nav.courses": "Programas",
+        "nav.method": "Método",
         "nav.enroll": "Inscrição",
-        "header.cta": "Inscrever",
-        "hero.pill": "Turmas presenciais em Luanda & Online em direto",
-        "hero.title": "Formação prática para acelerar <em>a tua carreira.</em>",
-        "hero.lead": "Cursos intensivos com projetos reais, turmas reduzidas e certificado reconhecido. Escolhe a tua formação e garante a vaga em segundos pelo WhatsApp.",
-        "hero.ctaPrimary": "Inscrever no WhatsApp",
-        "hero.ctaSecondary": "Explorar cursos",
-        "hero.m1": "Alunos formados",
-        "hero.m2": "Cursos desde",
-        "hero.m3": "Aprovação prática",
-        "stage.pick": "Inscrever",
+        "header.cta": "Garantir Vaga ↗",
+        "header.ctaMobile": "Reservar Vaga no WhatsApp",
+        "hero.status": "Turmas Presenciais em Luanda & Online Ao Vivo",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">Formação prática</span></span><span class="mask-line"><span class="mask-inner"><em>que transforma</em></span></span><span class="mask-line"><span class="mask-inner">talento em carreira.</span></span>',
+        "hero.lead": "Turmas reduzidas de 14 alunos, mentoria com projetos reais e certificado reconhecido — da primeira aula ao portfólio pronto para o mercado.",
+        "hero.ctaPrimary": "Garantir Vaga",
+        "hero.ctaSecondary": "Explorar Programas",
+        "hero.scroll": "Scroll para explorar",
+        "stage.pick": "Reservar turma",
         "stage.t0": "Web Dev",
         "stage.t1": "Excel Pro",
         "stage.t2": "Inglês",
-        "stage.t3": "Design UI",
-        "courses.eyebrow": "Catálogo formativo",
-        "courses.title": "Programas desenhados para o <em>mercado real.</em>",
-        "courses.sub": "Escolhe a área, compara a duração e o investimento, e reserva a tua vaga diretamente pelo WhatsApp.",
+        "stage.t3": "UI/UX",
+        "marquee.text": "<span>TURMAS MÁX. 14 ALUNOS</span><i>✦</i><span>PROJETOS REAIS DE PORTFÓLIO</span><i>✦</i><span>MENTORES NO MERCADO</span><i>✦</i><span>PRESENCIAL EM LUANDA &amp; ONLINE</span><i>✦</i>",
+        "courses.eyebrow": "Catálogo 2026 · Inscrições Abertas",
+        "courses.title": "Programas desenhados<br><em>para resultados rápidos.</em>",
         "filter.all": "Todos",
-        "filter.tech": "Tecnologia",
-        "filter.biz": "Gestão & Finanças",
-        "filter.lang": "Idiomas",
-        "method.eyebrow": "Como aprendes",
-        "method.title": "Menos teoria solta, mais <em>projetos no portfólio.</em>",
-        "method.m1Title": "Aulas 100% Práticas",
-        "method.m1Desc": "Cada módulo termina com um caso real para aplicares imediatamente no trabalho ou em projetos freelance.",
-        "method.m2Title": "Turmas Reduzidas",
-        "method.m2Desc": "Máximo de 14 alunos por turma para acompanhares cada passo com feedback direto do formador.",
-        "method.m3Title": "Certificado & Mentoria",
-        "method.m3Desc": "Certificado digital verificável, revisão de CV/LinkedIn e acesso vitalício às gravações das aulas.",
-        "enroll.eyebrow": "Inscrição simplificada",
-        "enroll.title": "Garante a tua vaga <em>em menos de 1 minuto.</em>",
-        "enroll.lead": "Seleciona o curso, escolhe modalidade presencial ou online e envia a tua pré-inscrição diretamente para a nossa secretaria no WhatsApp.",
-        "enroll.loc": "Maianga, Luanda & Aulas Online em Direto",
-        "enroll.hours": "Turmas Manhã, Pós-Laboral e Sábados",
-        "form.name": "Nome completo",
-        "form.namePh": "Ex.: Sofia Mendes",
-        "form.course": "Curso pretendido",
-        "form.mode": "Modalidade",
-        "form.mPres": "Presencial (Luanda)",
-        "form.mOn": "Online em direto",
-        "form.shift": "Horário",
-        "form.sPos": "Pós-Laboral (18h–20h)",
-        "form.sManha": "Manhã (09h–11h)",
-        "form.sSab": "Intensivo Sábados",
-        "form.submit": "Enviar Pré-Inscrição no WhatsApp",
-        "footer.by": "Demo criada por",
-        enrollBtn: "Reservar vaga",
-        errName: "Indica o teu nome completo para avançar com a pré-inscrição.",
-        okWa: "A abrir o WhatsApp com a tua pré-inscrição pronta...",
-        waIntro: "Olá Academia Horizonte! Quero fazer pré-inscrição:",
+        "filter.tech": "Tech & Design",
+        "filter.career": "Gestão & Idiomas",
+        "stat.m1": "Conclusão",
+        "stat.m2": "Max. por turma",
+        "stat.m3": "Ex-alunos",
+        "manifesto.lines": '<span>MENOS TEORIA.</span><span class="serif-line">Projetos reais.</span><span>CARREIRA GLOBAL.</span>',
+        "method.s1.t": "Aprender a construir",
+        "method.s1.d": "80% das aulas são mão na massa: código, folhas de cálculo reais, interfaces Figma e simulações de reuniões em inglês.",
+        "method.s2.t": "Revisão semanal ao vivo",
+        "method.s2.d": "Cada projeto recebe feedback individual de profissionais ativos no mercado angolano e internacional.",
+        "method.s3.t": "Portfólio + Certificado",
+        "method.s3.d": "Terminas o curso com peças publicadas para apresentar a recrutadores, clientes ou empresas.",
+        "enroll.eyebrow": "Pré-Inscrição · WhatsApp",
+        "enroll.title": "Garante o teu lugar <em>na próxima turma.</em>",
+        "enroll.lead": "Vagas limitadas a 14 participantes por edição. Envia os teus dados para receberes o plano de estudos e reservar vaga no WhatsApp.",
+        "enroll.selectedLabel": "PROGRAMA SELECIONADO",
+        "form.kicker": "CANDIDATURA RÁPIDA",
+        "form.heading": "Os teus dados",
+        "form.nameLabel": "Nome completo",
+        "form.namePlaceholder": "Ex.: João Pedro Lopes",
+        "form.courseLabel": "Programa",
+        "opt.web": "Desenvolvimento Web Moderno",
+        "opt.excel": "Excel Pro & Dashboards",
+        "opt.english": "Inglês Executivo",
+        "opt.ui": "Design UI/UX com Figma",
+        "form.modeLabel": "Formato",
+        "form.inPerson": "Presencial (Luanda)",
+        "form.online": "Online Ao Vivo",
+        "form.shiftLabel": "Turno",
+        "form.evening": "Pós-Laboral (18h–20h)",
+        "form.sat": "Sábados Intensivo",
+        "form.submit": "Reservar Vaga no WhatsApp",
+        "footer.credit": 'Demo interativa por <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
+        errName: "Indica o teu nome completo para continuar.",
+        okWa: "A abrir o WhatsApp com a tua pré-inscrição...",
+        waHead: "Olá Academia Horizonte! Quero reservar vaga neste programa:",
         waStudent: "Aluno",
-        waCourse: "Curso",
-        waMode: "Modalidade",
-        waShift: "Horário",
+        waCourse: "Programa",
+        waMode: "Formato",
+        waShift: "Turno",
+        waTuition: "Propina",
     },
     en: {
-        pageTitle: "Horizonte Academy | Practical Career Training & Live Courses",
-        "brand.sub": "Academy · Training",
-        "nav.courses": "Courses",
-        "nav.method": "Methodology",
+        pageTitle: "Horizonte Academy — Practical Tech & Career Training",
+        "brand.sub": "Digital Academy · Luanda",
+        "nav.courses": "Programs",
+        "nav.method": "Method",
         "nav.enroll": "Enroll",
-        "header.cta": "Enroll",
-        "hero.pill": "In-person in Luanda & Live Online Cohorts",
-        "hero.title": "Hands-on training built to accelerate <em>your career.</em>",
-        "hero.lead": "Intensive cohorts with real-world projects, small classes, and recognized certification. Pick your track and reserve your seat in seconds on WhatsApp.",
-        "hero.ctaPrimary": "Enroll on WhatsApp",
-        "hero.ctaSecondary": "Browse courses",
-        "hero.m1": "Graduates trained",
-        "hero.m2": "Courses from",
-        "hero.m3": "Completion rate",
-        "stage.pick": "Enroll",
+        "header.cta": "Reserve Seat ↗",
+        "header.ctaMobile": "Reserve Seat on WhatsApp",
+        "hero.status": "In-Person Cohorts in Luanda & Live Online",
+        "hero.title": '<span class="mask-line"><span class="mask-inner">Hands-on training</span></span><span class="mask-line"><span class="mask-inner"><em>built to launch</em></span></span><span class="mask-line"><span class="mask-inner">modern careers.</span></span>',
+        "hero.lead": "Small 14-seat cohorts, active industry mentors, and real portfolio projects — taking you from day one to hire-ready work.",
+        "hero.ctaPrimary": "Reserve Seat",
+        "hero.ctaSecondary": "Explore Programs",
+        "hero.scroll": "Scroll to explore",
+        "stage.pick": "Select cohort",
         "stage.t0": "Web Dev",
         "stage.t1": "Excel Pro",
         "stage.t2": "English",
-        "stage.t3": "UI Design",
-        "courses.eyebrow": "Course catalog",
-        "courses.title": "Programs built for the <em>real job market.</em>",
-        "courses.sub": "Filter by track, compare duration and tuition, and secure your seat straight on WhatsApp.",
+        "stage.t3": "UI/UX",
+        "marquee.text": "<span>MAX 14 SEATS PER COHORT</span><i>✦</i><span>REAL PORTFOLIO PROJECTS</span><i>✦</i><span>INDUSTRY MENTORS</span><i>✦</i><span>IN-PERSON LUANDA &amp; LIVE ONLINE</span><i>✦</i>",
+        "courses.eyebrow": "2026 Catalog · Admissions Open",
+        "courses.title": "Programs engineered<br><em>for measurable growth.</em>",
         "filter.all": "All",
-        "filter.tech": "Technology",
-        "filter.biz": "Business & Finance",
-        "filter.lang": "Languages",
-        "method.eyebrow": "How you learn",
-        "method.title": "Less passive theory, more <em>portfolio projects.</em>",
-        "method.m1Title": "100% Project-Based",
-        "method.m1Desc": "Every module ends with a real deliverable you can apply immediately at work or with freelance clients.",
-        "method.m2Title": "Small Cohorts",
-        "method.m2Desc": "Capped at 14 students per cohort so you get direct, personal instructor feedback.",
-        "method.m3Title": "Certificate & Mentoring",
-        "method.m3Desc": "Verifiable digital certificate, CV/LinkedIn review, and lifetime access to class recordings.",
-        "enroll.eyebrow": "Fast enrollment",
-        "enroll.title": "Reserve your seat <em>in under 1 minute.</em>",
-        "enroll.lead": "Select your program, choose in-person or live online format, and send your registration straight to our admissions team on WhatsApp.",
-        "enroll.loc": "Maianga, Luanda & Live Online Worldwide",
-        "enroll.hours": "Morning, Evening & Saturday Cohorts",
-        "form.name": "Full name",
-        "form.namePh": "e.g., Sofia Mendes",
-        "form.course": "Selected course",
-        "form.mode": "Format",
-        "form.mPres": "In-Person (Luanda)",
-        "form.mOn": "Live Online",
-        "form.shift": "Schedule",
-        "form.sPos": "Evening (18:00–20:00)",
-        "form.sManha": "Morning (09:00–11:00)",
-        "form.sSab": "Saturday Intensive",
-        "form.submit": "Send Registration on WhatsApp",
-        "footer.by": "Demo created by",
-        enrollBtn: "Reserve seat",
+        "filter.tech": "Tech & Design",
+        "filter.career": "Business & Languages",
+        "stat.m1": "Completion",
+        "stat.m2": "Max per cohort",
+        "stat.m3": "Alumni",
+        "manifesto.lines": '<span>LESS THEORY.</span><span class="serif-line">Real deliverables.</span><span>GLOBAL CAREERS.</span>',
+        "method.s1.t": "Learn by building",
+        "method.s1.d": "80% of every session is practical: live code, executive spreadsheets, Figma prototypes, and real business communication.",
+        "method.s2.t": "Weekly live critiques",
+        "method.s2.d": "Every assignment receives direct feedback from practitioners active across Angola and global teams.",
+        "method.s3.t": "Portfolio + Certificate",
+        "method.s3.d": "Graduate with published work ready to showcase to employers, international clients, or promotions.",
+        "enroll.eyebrow": "Admissions · WhatsApp",
+        "enroll.title": "Secure your seat <em>in the next cohort.</em>",
+        "enroll.lead": "Limited to 14 students per cohort. Share your details to receive the full syllabus and lock your seat on WhatsApp.",
+        "enroll.selectedLabel": "SELECTED PROGRAM",
+        "form.kicker": "FAST APPLICATION",
+        "form.heading": "Your details",
+        "form.nameLabel": "Full name",
+        "form.namePlaceholder": "e.g., Daniel Oliveira",
+        "form.courseLabel": "Program",
+        "opt.web": "Modern Web Development",
+        "opt.excel": "Excel Pro & Dashboards",
+        "opt.english": "Business English",
+        "opt.ui": "UI/UX Design with Figma",
+        "form.modeLabel": "Format",
+        "form.inPerson": "In-Person (Luanda)",
+        "form.online": "Live Online",
+        "form.shiftLabel": "Schedule",
+        "form.evening": "Evening (18:00–20:00)",
+        "form.sat": "Saturday Intensive",
+        "form.submit": "Reserve Seat on WhatsApp",
+        "footer.credit": 'Interactive demo by <a href="https://clutchjcs26.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Clutch.jcs Solutions</a>',
         errName: "Please enter your full name to continue.",
-        okWa: "Opening WhatsApp with your registration ready...",
-        waIntro: "Hi Horizonte Academy! I would like to register:",
+        okWa: "Opening WhatsApp with your application ready...",
+        waHead: "Hi Horizonte Academy! I want to reserve a seat in this program:",
         waStudent: "Student",
-        waCourse: "Course",
+        waCourse: "Program",
         waMode: "Format",
         waShift: "Schedule",
+        waTuition: "Tuition",
     },
 };
 
 const COURSES = [
-    { id: "web", cat: "tech", priceAoa: 55000, pt: { cat: "Tecnologia", dur: "8 semanas", name: "Desenvolvimento Web Moderno", desc: "HTML5, CSS3, JavaScript e publicação de sites profissionais no GitHub Pages." }, en: { cat: "Technology", dur: "8 weeks", name: "Modern Web Development", desc: "HTML5, CSS3, JavaScript, and live deployment of client-ready websites." } },
-    { id: "ui", cat: "tech", priceAoa: 48000, pt: { cat: "Tecnologia", dur: "6 semanas", name: "Design UI/UX com Figma", desc: "Sistemas visuais, prototipagem interativa e design mobile-first." }, en: { cat: "Technology", dur: "6 weeks", name: "UI/UX Design with Figma", desc: "Design systems, interactive prototyping, and mobile-first interfaces." } },
-    { id: "excel", cat: "business", priceAoa: 38000, pt: { cat: "Gestão", dur: "5 semanas", name: "Excel Avançado & Dashboards", desc: "Fórmulas dinâmicas, tabelas pivot, KPIs financeiros e automação de relatórios." }, en: { cat: "Business", dur: "5 weeks", name: "Advanced Excel & Dashboards", desc: "Dynamic formulas, pivot tables, financial KPIs, and automated reporting." } },
-    { id: "finance", cat: "business", priceAoa: 45000, pt: { cat: "Finanças", dur: "6 semanas", name: "Gestão Financeira para PMEs", desc: "Fluxo de caixa, precificação, margens e controlo de custos para empreendedores." }, en: { cat: "Finance", dur: "6 weeks", name: "SME Financial Management", desc: "Cash flow, pricing strategy, margins, and cost control for business owners." } },
-    { id: "english", cat: "lang", priceAoa: 35000, pt: { cat: "Idiomas", dur: "10 semanas", name: "Inglês Executivo & Entrevistas", desc: "Conversação prática, reuniões internacionais, emails e vocabulário corporativo." }, en: { cat: "Languages", dur: "10 weeks", name: "Business English & Interviews", desc: "Practical speaking, international meetings, emails, and corporate fluency." } },
-    { id: "marketing", cat: "business", priceAoa: 42000, pt: { cat: "Marketing", dur: "5 semanas", name: "Tráfego Pago & Vendas no WhatsApp", desc: "Anúncios no Instagram/Meta e funis práticos para negócios locais." }, en: { cat: "Marketing", dur: "5 weeks", name: "Paid Ads & WhatsApp Funnels", desc: "Instagram/Meta campaigns and practical conversion funnels for local brands." } },
+    { id: "web", num: "01", cat: "tech", word: "CÓDIGO", edge: "#070c1c", center: "#1a387d", accent: "#f5b041", glow: "rgba(245,176,65,0.32)", priceAoa: 55000, img: "assets/hero-school.jpg", pt: { idx: "01 / 04 — TECNOLOGIA", badge: "Próxima turma", dur: "8 semanas", title: "Desenvolvimento Web Moderno", desc: "HTML5, CSS3, JavaScript e publicação de portfólio real do zero." }, en: { idx: "01 / 04 — TECHNOLOGY", badge: "Next cohort", dur: "8 weeks", title: "Modern Web Development", desc: "HTML5, CSS3, JavaScript, and launching your real portfolio from scratch." } },
+    { id: "excel", num: "02", cat: "career", word: "DADOS", edge: "#071517", center: "#124b47", accent: "#5eead4", glow: "rgba(94,234,212,0.3)", priceAoa: 38000, img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=82", pt: { idx: "02 / 04 — ANÁLISE", badge: "Mais procurado", dur: "5 semanas", title: "Excel Pro & Dashboards", desc: "Domina relatórios executivos, gráficos dinâmicos e automação prática." }, en: { idx: "02 / 04 — ANALYTICS", badge: "Most popular", dur: "5 weeks", title: "Excel Pro & Dashboards", desc: "Master executive reporting, dynamic charts, and practical automation." } },
+    { id: "english", num: "03", cat: "career", word: "GLOBAL", edge: "#160e07", center: "#543211", accent: "#fbbf24", glow: "rgba(251,191,36,0.3)", priceAoa: 35000, img: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1200&q=82", pt: { idx: "03 / 04 — IDIOMAS", badge: "Carreira global", dur: "10 semanas", title: "Inglês Executivo", desc: "Fala com confiança em reuniões, entrevistas e negociações internacionais." }, en: { idx: "03 / 04 — LANGUAGES", badge: "Global career", dur: "10 weeks", title: "Business English", desc: "Speak confidently in meetings, interviews, and global client calls." } },
+    { id: "ui", num: "04", cat: "tech", word: "DESIGN", edge: "#110a1e", center: "#3c1e70", accent: "#c4b5fd", glow: "rgba(196,181,253,0.3)", priceAoa: 48000, img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=82", pt: { idx: "04 / 04 — PRODUTO", badge: "Design digital", dur: "6 semanas", title: "Design UI/UX com Figma", desc: "Cria interfaces modernas e protótipos interativos prontos para clientes." }, en: { idx: "04 / 04 — PRODUCT", badge: "Digital design", dur: "6 weeks", title: "UI/UX Design with Figma", desc: "Craft modern interfaces and interactive prototypes ready for real clients." } },
 ];
 
-const STAGE_ITEMS = [
-    { id: "web", priceAoa: 55000, accent: "#1e40af", tint: "rgba(30, 64, 175, 0.14)", image: "assets/hero-school.jpg", pt: { badge: "Próxima turma", dur: "8 semanas", title: "Desenvolvimento Web Moderno", desc: "HTML5, CSS3, JavaScript e publicação de portfólio real do zero." }, en: { badge: "Next cohort", dur: "8 weeks", title: "Modern Web Development", desc: "HTML5, CSS3, JavaScript, and launching your real portfolio from scratch." } },
-    { id: "excel", priceAoa: 38000, accent: "#0f766e", tint: "rgba(15, 118, 110, 0.14)", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Mais procurado", dur: "5 semanas", title: "Excel Pro & Dashboards", desc: "Domina relatórios executivos, gráficos dinâmicos e automação prática." }, en: { badge: "Most popular", dur: "5 weeks", title: "Excel Pro & Dashboards", desc: "Master executive reporting, dynamic charts, and practical automation." } },
-    { id: "english", priceAoa: 35000, accent: "#b45309", tint: "rgba(180, 83, 9, 0.14)", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Carreira global", dur: "10 semanas", title: "Inglês Executivo", desc: "Fala com confiança em reuniões, entrevistas e negociações internacionais." }, en: { badge: "Global career", dur: "10 weeks", title: "Business English", desc: "Speak confidently in meetings, interviews, and global client calls." } },
-    { id: "ui", priceAoa: 48000, accent: "#7c3aed", tint: "rgba(124, 58, 237, 0.14)", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=82", pt: { badge: "Design digital", dur: "6 semanas", title: "Design UI/UX com Figma", desc: "Cria interfaces modernas e protótipos interativos prontos para clientes." }, en: { badge: "Digital design", dur: "6 weeks", title: "UI/UX Design with Figma", desc: "Craft modern interfaces and interactive prototypes ready for real clients." } },
-];
+const params = new URLSearchParams(window.location.search);
+let currentLang = params.get("lang") === "en" ? "en" : "pt";
+let currentCur = CURRENCIES[params.get("cur")?.toUpperCase()] ? params.get("cur").toUpperCase() : "AOA";
+let currentStage = 0;
+let activeCourseId = "web";
+let currentFilter = "all";
+let slideSlot = "a";
+let autoTimer = null;
+let hasInitializedLang = false;
 
-const CURRENCIES = {
-    AOA: { rate: 1, format: (v) => `${Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} Kz` },
-    USD: { rate: 920, format: (v) => `$${Math.max(1, Math.round(v)).toLocaleString("en-US")}` },
-    EUR: { rate: 1000, format: (v) => `€${Math.max(1, Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-    BRL: { rate: 160, format: (v) => `R$ ${Math.max(5, Math.round(v / 5) * 5).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}` },
-};
+function formatPrice(aoa) { const c = CURRENCIES[currentCur]; return c.fmt(aoa * c.rate); }
 
-let currentLang = "pt";
-let currentCurrency = "AOA";
-let manualCurrency = false;
-let activeStage = 0;
-let imgSlot = "a";
-let activeFilter = "all";
+const rootEl = document.documentElement;
+const giantWordEl = document.getElementById("hero-giant-word");
+function setUniverse(idx, animate = true) {
+    currentStage = idx;
+    const c = COURSES[idx];
+    const copy = c[currentLang];
+    rootEl.style.setProperty("--hero-edge", c.edge);
+    rootEl.style.setProperty("--hero-center", c.center);
+    rootEl.style.setProperty("--accent", c.accent);
+    rootEl.style.setProperty("--accent-glow", c.glow);
 
-function formatMoney(aoa) {
-    const cfg = CURRENCIES[currentCurrency] || CURRENCIES.AOA;
-    return cfg.format(aoa / cfg.rate);
-}
+    if (animate && giantWordEl.textContent !== c.word) {
+        giantWordEl.classList.add("is-switching");
+        setTimeout(() => { giantWordEl.textContent = c.word; giantWordEl.classList.remove("is-switching"); }, 180);
+    } else { giantWordEl.textContent = c.word; }
 
-function setStage(idx, swap = true) {
-    activeStage = idx;
-    const item = STAGE_ITEMS[idx];
-    const copy = item[currentLang];
-    document.documentElement.style.setProperty("--stage-accent", item.accent);
-    document.documentElement.style.setProperty("--stage-tint", item.tint);
-    document.getElementById("stage-counter").textContent = `0${idx + 1} / 0${STAGE_ITEMS.length}`;
-    document.getElementById("stage-badge").textContent = copy.badge;
-    document.getElementById("stage-title").textContent = copy.title;
-    document.getElementById("stage-desc").textContent = copy.desc;
-    document.getElementById("stage-price").textContent = formatMoney(item.priceAoa);
-    document.getElementById("stage-duration").textContent = copy.dur;
+    document.getElementById("hero-index").textContent = copy.idx;
+    document.getElementById("dossier-badge").textContent = copy.badge;
+    document.getElementById("dossier-dur").textContent = copy.dur;
+    document.getElementById("dossier-title").textContent = copy.title;
+    document.getElementById("dossier-desc").textContent = copy.desc;
+    document.getElementById("dossier-price").textContent = formatPrice(c.priceAoa);
 
-    const cur = imgSlot === "a" ? document.getElementById("stage-img-a") : document.getElementById("stage-img-b");
-    const next = imgSlot === "a" ? document.getElementById("stage-img-b") : document.getElementById("stage-img-a");
-    if (swap && !cur.src.endsWith(item.image)) {
-        next.src = item.image;
-        next.alt = copy.title;
-        next.removeAttribute("aria-hidden");
+    const cur = slideSlot === "a" ? document.getElementById("hero-slide-a") : document.getElementById("hero-slide-b");
+    const next = slideSlot === "a" ? document.getElementById("hero-slide-b") : document.getElementById("hero-slide-a");
+    if (animate && !cur.src.endsWith(c.img)) {
+        next.classList.remove("is-exiting", "is-active");
+        next.src = c.img; next.alt = copy.title; next.removeAttribute("aria-hidden");
+        void next.offsetWidth;
+        cur.classList.remove("is-active"); cur.classList.add("is-exiting"); cur.setAttribute("aria-hidden", "true");
         next.classList.add("is-active");
-        cur.classList.remove("is-active");
-        cur.setAttribute("aria-hidden", "true");
-        imgSlot = imgSlot === "a" ? "b" : "a";
-    }
-    document.querySelectorAll(".stage-tab").forEach((t, i) => {
-        const on = i === idx;
-        t.classList.toggle("is-active", on);
-        t.setAttribute("aria-selected", String(on));
-    });
+        slideSlot = slideSlot === "a" ? "b" : "a";
+    } else { cur.src = c.img; cur.alt = copy.title; }
+
+    document.querySelectorAll(".orb-item").forEach((b, i) => { b.classList.toggle("is-active", i === idx); b.setAttribute("aria-selected", String(i === idx)); });
 }
+function startAuto() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => setUniverse((currentStage + 1) % COURSES.length, true), 5800);
+}
+document.querySelectorAll(".orb-item").forEach((b) => b.addEventListener("click", () => { setUniverse(Number(b.dataset.stage), true); startAuto(); }));
 
+const courseSelectEl = document.getElementById("s-course");
+const selectedCourseDisplay = document.getElementById("selected-course-display");
+function syncSelectedCourse(id, scrollToForm = false) {
+    activeCourseId = id;
+    courseSelectEl.value = id;
+    const c = COURSES.find((x) => x.id === id) || COURSES[0];
+    selectedCourseDisplay.textContent = `${c[currentLang].title} · ${formatPrice(c.priceAoa)}`;
+    updatePreview(c);
+    renderCourses();
+    if (scrollToForm) {
+        document.getElementById("inscricao").scrollIntoView({ behavior: "smooth" });
+        revealTargetSection("#inscricao");
+    }
+}
+document.getElementById("dossier-pick").addEventListener("click", () => syncSelectedCourse(COURSES[currentStage].id, true));
+courseSelectEl.addEventListener("change", () => syncSelectedCourse(courseSelectEl.value, false));
+
+const ledgerEl = document.getElementById("course-ledger");
+const previewFrame = document.getElementById("course-preview-frame");
+const previewImg = document.getElementById("course-preview-img");
+function updatePreview(c) {
+    if (!previewImg.src.endsWith(c.img)) {
+        previewFrame.classList.add("is-swapping");
+        setTimeout(() => { previewImg.src = c.img; previewImg.alt = c[currentLang].title; previewFrame.classList.remove("is-swapping"); }, 130);
+    }
+    document.getElementById("course-preview-num").textContent = c.num;
+    document.getElementById("course-preview-dur").textContent = c[currentLang].dur;
+}
 function renderCourses() {
-    const dict = I18N[currentLang];
-    const grid = document.getElementById("courses-grid");
-    const select = document.getElementById("course-select");
-    const prevVal = select.value || "web";
-
-    grid.innerHTML = COURSES.map((c) => {
-        const copy = c[currentLang];
-        const hidden = activeFilter !== "all" && c.cat !== activeFilter;
+    ledgerEl.innerHTML = COURSES.map((c) => {
+        const hidden = currentFilter !== "all" && c.cat !== currentFilter;
         return `
-            <article class="course-card${hidden ? " is-hidden" : ""}">
-                <div class="course-meta"><span>${copy.cat}</span><span>${copy.dur}</span></div>
-                <h3>${copy.name}</h3>
-                <p>${copy.desc}</p>
-                <div class="course-foot">
-                    <strong>${formatMoney(c.priceAoa)}</strong>
-                    <button type="button" class="course-enroll-btn" data-pick-course="${c.id}">${dict.enrollBtn}</button>
-                </div>
-            </article>
+            <button type="button" class="course-row${hidden ? " is-hidden" : ""}${c.id === activeCourseId ? " is-active" : ""}" data-id="${c.id}" data-cursor="INSCREVER">
+                <span class="c-num">${c.num}</span>
+                <span class="c-main"><h3>${c[currentLang].title}</h3><p>${c[currentLang].desc}</p></span>
+                <span class="c-right"><strong class="c-price">${formatPrice(c.priceAoa)}</strong><span class="c-dur">${c[currentLang].dur}</span></span>
+            </button>
         `;
     }).join("");
-
-    select.innerHTML = COURSES.map((c) => `<option value="${c.id}">${c[currentLang].name} — ${formatMoney(c.priceAoa)}</option>`).join("");
-    select.value = prevVal;
-
-    grid.querySelectorAll("[data-pick-course]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            select.value = btn.dataset.pickCourse;
-            document.getElementById("inscricao").scrollIntoView({ behavior: "smooth" });
-        });
+    ledgerEl.querySelectorAll(".course-row").forEach((row) => {
+        const c = COURSES.find((x) => x.id === row.dataset.id);
+        row.addEventListener("mouseenter", () => updatePreview(c));
+        row.addEventListener("click", () => { updatePreview(c); syncSelectedCourse(c.id, true); });
     });
+    bindCursorTargets();
 }
-
-function updateMoneyNodes() {
-    document.querySelectorAll("[data-money-aoa]").forEach((el) => {
-        el.textContent = formatMoney(Number(el.dataset.moneyAoa));
+document.querySelectorAll(".filter-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+        currentFilter = tab.dataset.filter;
+        document.querySelectorAll(".filter-tab").forEach((t) => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-pressed", String(t === tab)); });
+        renderCourses();
     });
-}
+});
 
-function setCurrency(cur, isUserAction = false) {
-    if (!CURRENCIES[cur]) return;
-    currentCurrency = cur;
-    if (isUserAction) manualCurrency = true;
-    document.querySelectorAll("[data-currency-select]").forEach((sel) => { sel.value = cur; });
-    updateMoneyNodes();
-    renderCourses();
-    setStage(activeStage, false);
-    try { localStorage.setItem("horizonte_currency", cur); } catch {}
-}
+const curDesktop = document.getElementById("currency-select");
+const curMobile = document.getElementById("currency-select-mobile");
+function setCurrency(cur) { if (!CURRENCIES[cur]) return; currentCur = cur; curDesktop.value = cur; curMobile.value = cur; setUniverse(currentStage, false); syncSelectedCourse(activeCourseId, false); }
+curDesktop.addEventListener("change", () => setCurrency(curDesktop.value));
+curMobile.addEventListener("change", () => setCurrency(curMobile.value));
 
-function setLanguage(lang, isUserClick = false) {
-    if (!I18N[lang]) return;
+function setLanguage(lang) {
+    if (!TRANSLATIONS[lang]) return;
+    if (hasInitializedLang) document.body.classList.add("lang-switched");
     currentLang = lang;
-    if (isUserClick) {
-        if (lang === "en" && currentCurrency === "AOA") setCurrency("USD", false);
-        else if (lang === "pt" && !manualCurrency && currentCurrency === "USD") setCurrency("AOA", false);
-    }
-    const dict = I18N[lang];
+    const dict = TRANSLATIONS[lang];
     document.documentElement.lang = lang === "pt" ? "pt-AO" : "en";
     document.title = dict.pageTitle;
     document.querySelectorAll("[data-i18n]").forEach((el) => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (dict[el.dataset.i18nPlaceholder]) el.setAttribute("placeholder", dict[el.dataset.i18nPlaceholder]); });
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-        const on = btn.dataset.lang === lang;
-        btn.classList.toggle("is-active", on);
-        btn.setAttribute("aria-pressed", String(on));
-    });
-    updateMoneyNodes();
-    renderCourses();
-    setStage(activeStage, false);
-    try { localStorage.setItem("horizonte_lang", lang); } catch {}
+    document.querySelectorAll(".lang-btn").forEach((b) => { b.classList.toggle("is-active", b.dataset.lang === lang); b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    setUniverse(currentStage, false);
+    syncSelectedCourse(activeCourseId, false);
+    revealInView();
+    hasInitializedLang = true;
 }
+document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
 
-document.querySelectorAll(".stage-tab").forEach((b) => b.addEventListener("click", () => setStage(Number(b.dataset.stage))));
-document.getElementById("stage-pick-btn").addEventListener("click", () => {
-    document.getElementById("course-select").value = STAGE_ITEMS[activeStage].id;
-    document.getElementById("inscricao").scrollIntoView({ behavior: "smooth" });
-});
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
-        renderCourses();
-    });
-});
-document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.lang, true)));
-document.querySelectorAll("[data-currency-select]").forEach((s) => s.addEventListener("change", () => setCurrency(s.value, true)));
-
-document.getElementById("enroll-form").addEventListener("submit", (e) => {
+const enrollForm = document.getElementById("enroll-form");
+const formStatus = document.getElementById("form-status");
+enrollForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const dict = I18N[currentLang];
-    const fb = document.getElementById("form-feedback");
-    const name = form.elements.name.value.trim();
-    fb.classList.remove("is-error");
-    if (!name) { fb.textContent = dict.errName; fb.classList.add("is-error"); form.elements.name.focus(); return; }
-    const course = form.elements.course.selectedOptions[0].textContent;
-    const mode = form.elements.mode.selectedOptions[0].textContent;
-    const shift = form.elements.shift.selectedOptions[0].textContent;
-    const msg = [dict.waIntro, "", `${dict.waStudent}: ${name}`, `${dict.waCourse}: ${course}`, `${dict.waMode}: ${mode}`, `${dict.waShift}: ${shift}`].join("\n");
-    fb.textContent = dict.okWa;
+    const dict = TRANSLATIONS[currentLang];
+    const name = enrollForm.elements.name.value.trim();
+    formStatus.classList.remove("is-error");
+    if (!name) { formStatus.textContent = dict.errName; formStatus.classList.add("is-error"); return; }
+    const c = COURSES.find((x) => x.id === enrollForm.elements.course.value) || COURSES[0];
+    const msg = `${dict.waHead}\n\n${dict.waStudent}: ${name}\n${dict.waCourse}: ${c[currentLang].title}\n${dict.waMode}: ${enrollForm.elements.mode.value}\n${dict.waShift}: ${enrollForm.elements.shift.value}\n${dict.waTuition}: ${formatPrice(c.priceAoa)}`;
+    formStatus.textContent = dict.okWa;
     window.open(`https://wa.me/244959863822?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
+
+const progressBar = document.getElementById("scroll-progress");
+const siteHeader = document.getElementById("top");
+const giantLayer = document.getElementById("hero-giant-layer");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealEls = Array.from(document.querySelectorAll(".reveal"));
+function revealInView() {
+    const threshold = window.innerHeight * 0.98;
+    revealEls.forEach((el) => { if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= threshold) el.classList.add("is-visible"); });
+}
+function revealTargetSection(hash) {
+    if (!hash || hash === "#") return;
+    const t = document.querySelector(hash);
+    if (t) {
+        const limitY = t.getBoundingClientRect().top + window.scrollY + window.innerHeight;
+        revealEls.forEach((el) => {
+            const elY = el.getBoundingClientRect().top + window.scrollY;
+            if (elY <= limitY || t.contains(el)) el.classList.add("is-visible");
+        });
+    }
+    setTimeout(revealInView, 150);
+    setTimeout(revealInView, 500);
+}
+window.addEventListener("scroll", () => {
+    const st = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = max > 0 ? `${(st / max) * 100}%` : "0%";
+    siteHeader.classList.toggle("is-scrolled", st > 24);
+    if (!reducedMotion && st < window.innerHeight * 1.2) giantLayer.style.transform = `translateY(${st * 0.15}px)`;
+    if (!reducedMotion) {
+        document.querySelectorAll("[data-parallax]").forEach((el) => {
+            const offset = (el.getBoundingClientRect().top - window.innerHeight * 0.5) * (Number(el.dataset.parallax) || 0.05);
+            el.style.transform = `translateY(${offset.toFixed(1)}px)`;
+        });
+    }
+    revealInView();
+}, { passive: true });
+if ("IntersectionObserver" in window && !reducedMotion) {
+    const obs = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-visible"); obs.unobserve(en.target); } }), { threshold: 0.01, rootMargin: "0px 0px 40px 0px" });
+    revealEls.forEach((el) => obs.observe(el));
+} else { revealEls.forEach((el) => el.classList.add("is-visible")); }
+document.querySelectorAll('a[href^="#"]').forEach((l) => l.addEventListener("click", () => revealTargetSection(l.getAttribute("href"))));
+window.addEventListener("hashchange", () => revealTargetSection(window.location.hash));
+
+const finePointer = window.matchMedia("(pointer: fine)").matches && !reducedMotion;
+const cursorEl = document.getElementById("custom-cursor");
+const cursorLabel = document.getElementById("cursor-label");
+const visualFrame = document.getElementById("visual-frame");
+if (finePointer) {
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    document.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; cursorEl.classList.add("is-visible"); });
+    document.addEventListener("mouseleave", () => cursorEl.classList.remove("is-visible"));
+    (function loop() { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; cursorEl.style.left = `${cx}px`; cursorEl.style.top = `${cy}px`; requestAnimationFrame(loop); })();
+    const heroEl = document.getElementById("hero");
+    heroEl.addEventListener("mousemove", (e) => { const r = heroEl.getBoundingClientRect(); visualFrame.style.transform = `translate3d(${((e.clientX - r.left) / r.width - 0.5) * -14}px, ${((e.clientY - r.top) / r.height - 0.5) * -10}px, 0)`; });
+    heroEl.addEventListener("mouseleave", () => { visualFrame.style.transform = ""; });
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.16}px, ${(e.clientY - (r.top + r.height / 2)) * 0.16}px)`; });
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+    });
+}
+function bindCursorTargets() {
+    if (!finePointer) return;
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+        if (el.dataset.cursorBound) return;
+        el.dataset.cursorBound = "1";
+        el.addEventListener("mouseenter", () => { cursorLabel.textContent = el.dataset.cursor; cursorEl.classList.add("is-expanded"); });
+        el.addEventListener("mouseleave", () => { cursorEl.classList.remove("is-expanded"); cursorLabel.textContent = ""; });
+    });
+}
 
 const menuToggle = document.getElementById("menu-toggle");
 const mobileDrawer = document.getElementById("mobile-drawer");
 const drawerBackdrop = document.getElementById("drawer-backdrop");
 const drawerClose = document.getElementById("drawer-close");
-function openDrawer() { mobileDrawer.classList.add("is-open"); mobileDrawer.setAttribute("aria-hidden", "false"); drawerBackdrop.hidden = false; requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible")); menuToggle.setAttribute("aria-expanded", "true"); document.body.classList.add("drawer-open"); }
-function closeDrawer() { mobileDrawer.classList.remove("is-open"); mobileDrawer.setAttribute("aria-hidden", "true"); drawerBackdrop.classList.remove("is-visible"); menuToggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("drawer-open"); setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 220); }
+function openDrawer() { mobileDrawer.classList.add("is-open"); mobileDrawer.setAttribute("aria-hidden", "false"); drawerBackdrop.hidden = false; requestAnimationFrame(() => drawerBackdrop.classList.add("is-visible")); menuToggle.setAttribute("aria-expanded", "true"); document.body.classList.add("drawer-open"); drawerClose.focus(); }
+function closeDrawer() { mobileDrawer.classList.remove("is-open"); mobileDrawer.setAttribute("aria-hidden", "true"); drawerBackdrop.classList.remove("is-visible"); menuToggle.setAttribute("aria-expanded", "false"); document.body.classList.remove("drawer-open"); setTimeout(() => { if (!mobileDrawer.classList.contains("is-open")) drawerBackdrop.hidden = true; }, 240); }
 menuToggle.addEventListener("click", openDrawer);
 drawerClose.addEventListener("click", closeDrawer);
 drawerBackdrop.addEventListener("click", closeDrawer);
 document.querySelectorAll("[data-drawer-close]").forEach((el) => el.addEventListener("click", closeDrawer));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
-try {
-    const params = new URLSearchParams(window.location.search);
-    const pLang = (params.get("lang") || "").toLowerCase();
-    const pCur = (params.get("cur") || "").toUpperCase();
-    const saved = localStorage.getItem("horizonte_lang");
-    const savedCur = localStorage.getItem("horizonte_currency");
-    if (pLang === "en" || pLang === "pt") currentLang = pLang;
-    else if (saved === "en" || saved === "pt") currentLang = saved;
-    if (CURRENCIES[pCur]) { currentCurrency = pCur; manualCurrency = true; }
-    else if (CURRENCIES[savedCur]) currentCurrency = savedCur;
-    else if (currentLang === "en") currentCurrency = "USD";
-} catch {}
-
-setCurrency(currentCurrency, false);
-setLanguage(currentLang, false);
+setCurrency(currentCur);
+setLanguage(currentLang);
+bindCursorTargets();
+startAuto();
