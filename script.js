@@ -232,7 +232,7 @@ document.querySelectorAll(".filter-tab").forEach((tab) => {
         document.querySelectorAll(".filter-tab").forEach((t) => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-pressed", String(t === tab)); });
         renderCourses();
         if (window.gsap && !reducedMotion) {
-            gsap.fromTo(".course-card:not(.is-hidden)", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power2.out", overwrite: "auto" });
+            gsap.fromTo(".course-card:not(.is-hidden)", { y: 10, opacity: 0.65 }, { y: 0, opacity: 1, duration: 0.26, stagger: 0.04, ease: "power2.out", overwrite: "auto" });
         }
     });
 });
@@ -325,6 +325,7 @@ document.querySelectorAll("[data-drawer-close]").forEach((el) => {
     });
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
+window.addEventListener("resize", () => { if (window.innerWidth > 1040 && mobileDrawer.classList.contains("is-open")) closeDrawer(); });
 
 setCurrency(currentCur);
 setLanguage(currentLang);
@@ -350,6 +351,17 @@ setLanguage(currentLang);
         if (a.hasAttribute("data-drawer-close")) return;
         a.addEventListener("click", (e) => {
             const hash = a.getAttribute("href");
+            if (hash === "#top" || hash === "#hero") {
+                e.preventDefault();
+                if (lenis) {
+                    lenis.scrollTo(0, { duration: 0.75, force: true });
+                    setTimeout(() => { if (window.scrollY > 60) window.scrollTo(0, 0); }, 850);
+                } else {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+                history.replaceState(null, "", "#hero");
+                return;
+            }
             const target = hash && hash !== "#" ? document.querySelector(hash) : null;
             if (target) {
                 revealTargetSection(hash);
